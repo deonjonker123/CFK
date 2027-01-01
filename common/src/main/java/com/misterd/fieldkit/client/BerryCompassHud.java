@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Block;
 import java.util.OptionalInt;
 
 public class BerryCompassHud {
-    private static final int BOTTOM_OFFSET = 44;
+    private static final int BOTTOM_OFFSET = 64;
     private static final int ICON_SIZE = 16;
     private static final int GAP = 4;
     private static final int TEXT_COLOR = 0xFFFFFF;

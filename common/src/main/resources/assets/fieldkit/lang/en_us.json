@@ -7,7 +7,7 @@
   "tooltip.fieldkit.repel_candle": "Stops Pokémon from spawning within %s blocks while lit",
   "tooltip.fieldkit.berry_compass.choose": "Right-click to choose a berry",
   "tooltip.fieldkit.berry_compass.found": "Pointing to: %s",
-  "tooltip.fieldkit.berry_compass.found_distance": "Pointing to: %s (%sm)",
+  "tooltip.fieldkit.berry_compass.found_distance": "Pointing to: %s (%s)",
   "tooltip.fieldkit.berry_compass.not_found": "No %s nearby",
   "tooltip.fieldkit.berry_compass.disabled": "Turned off in the config",
 
