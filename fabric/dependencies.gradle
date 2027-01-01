@@ -1,0 +1,11 @@
+dependencies {
+    modImplementation(libs.balmFabric) {
+        changing = libs.versions.balm.get().contains("SNAPSHOT")
+    }
+    modImplementation(libs.kumaFabric)
+
+    modCompileOnly("maven.modrinth:jade:${libs.versions.jade.get()}+fabric")
+    modLocalRuntime("maven.modrinth:jade:${libs.versions.jade.get()}+fabric")
+    modCompileOnly("maven.modrinth:cobblemon:${libs.versions.cobblemon.get()}F")
+    compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.0.21")
+}
