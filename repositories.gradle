@@ -16,13 +16,13 @@ repositories {
     }
 
     maven {
-        name = 'BlameJared'
-        url = 'https://maven.blamejared.com'
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
         content {
-            includeGroup "mezz.jei"
+            includeGroup 'maven.modrinth'
         }
     }
-	
+
     exclusiveContent {
         forRepository {
             maven {
