@@ -5,9 +5,11 @@ import com.cobblemon.mod.common.api.berry.Berry;
 import com.cobblemon.mod.common.api.berry.spawncondition.AllBiomeCondition;
 import com.cobblemon.mod.common.api.berry.spawncondition.BerrySpawnCondition;
 import com.cobblemon.mod.common.api.berry.spawncondition.SpecificBiomeCondition;
+import com.cobblemon.mod.common.block.BerryBlock;
 import com.misterd.fieldkit.util.WildBerry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -38,5 +40,9 @@ public class WildBerries {
             }
         }
         return List.copyOf(biomes);
+    }
+
+    public static boolean isWild(BlockState state) {
+        return state.getOptionalValue(BerryBlock.Companion.getWAS_GENERATED()).orElse(false);
     }
 }

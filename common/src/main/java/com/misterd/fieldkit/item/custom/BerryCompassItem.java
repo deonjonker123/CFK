@@ -132,7 +132,7 @@ public class BerryCompassItem extends Item {
                     if (distance > fruitDistance) continue;
 
                     BlockState state = chunk.getBlockState(pos);
-                    if (!state.is(berry)) continue;
+                    if (!state.is(berry) || !WildBerries.isWild(state)) continue;
 
                     if (hasFruit(state)) {
                         nearestFruit = pos;
