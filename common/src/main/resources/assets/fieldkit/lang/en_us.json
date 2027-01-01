@@ -1,0 +1,14 @@
+{
+  "config.fieldkit.title": "Cobblemon: Field Kit",
+  "config.fieldkit": "General",
+  "config.fieldkit.pokedexGenerations": "Pokédex Generations",
+  "config.fieldkit.pokedexGenerations.tooltip": "Shows regions and generations in the Pokédex, including on evolutions",
+  "config.fieldkit.earlyEvolutionTrees": "Early Evolution Trees",
+  "config.fieldkit.earlyEvolutionTrees.tooltip": "Shows evolution trees once you've encountered a Pokémon, instead of once you've caught it",
+  "config.fieldkit.repelCandle": "Repel Candle",
+  "config.fieldkit.repelCandle.tooltip": "Candles that stop Pokémon from spawning nearby while they're lit. Shinies still spawn. Needs a restart",
+  "config.fieldkit.repelRadius": "Repel Radius",
+  "config.fieldkit.repelRadius.tooltip": "How far a repel candle reaches in each direction, in blocks. Height doesn't matter",
+  "config.fieldkit.berryCompass": "Berry Compass",
+  "config.fieldkit.berryCompass.tooltip": "A compass that points to the berry you name it after. Needs a restart"
+}

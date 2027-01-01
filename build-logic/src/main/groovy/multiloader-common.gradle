@@ -53,25 +53,25 @@ repositories {
 
 sourcesJar {
     from(rootProject.file("LICENSE")) {
-        rename { "${it}_${mod_name}" }
+        rename { "${it}_${mod_id}" }
     }
 }
 
 jar {
     from(rootProject.file("LICENSE")) {
-        rename { "${it}_${mod_name}" }
+        rename { "${it}_${mod_id}" }
     }
 
     manifest {
         attributes([
-                'Specification-Title'   : mod_name,
-                'Specification-Vendor'  : mod_author,
-                'Specification-Version' : project.jar.archiveVersion,
-                'Implementation-Title'  : project.name,
+                'Specification-Title': mod_name,
+                'Specification-Vendor': mod_author,
+                'Specification-Version': project.jar.archiveVersion,
+                'Implementation-Title': project.name,
                 'Implementation-Version': project.jar.archiveVersion,
-                'Implementation-Vendor' : mod_author,
-                'Built-On-Minecraft'    : libs.minecraft.get().version,
-                'MixinConfigs'          : "${mod_id}.mixins.json,${mod_id}.${project.name}.mixins.json",
+                'Implementation-Vendor': mod_author,
+                'Built-On-Minecraft': libs.minecraft.get().version,
+                'MixinConfigs': "${mod_id}.mixins.json",
         ])
     }
 }
@@ -79,13 +79,11 @@ jar {
 processResources {
     def expandProps = [
             "version": version,
-            "group": project.group, //Else we target the task's group.
+            "group": project.group,
             "minecraft_version": libs.minecraft.get().version.replace('-pre', '-beta.'),
-            "forge_version": libs.forge.get().version,
             "fabric_api_version": libs.fabricApi.get().version,
             "fabric_loader_version": libs.fabricLoader.get().version,
             "mod_name": mod_name,
-            "mod_main": mod_name.split(/\s+/).collect { word -> word.capitalize() }.join(""),
             "mod_author": mod_author,
             "mod_id": mod_id,
             "license": license,

@@ -1,16 +1,16 @@
 package com.misterd.fieldkit.neoforge;
 
+import com.misterd.fieldkit.FieldKit;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.neoforge.NeoForgeLoadContext;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import com.misterd.fieldkit.Cobblemon:FieldKit;
 
-@Mod(Cobblemon:FieldKit.MOD_ID)
-public class NeoForgeCobblemon:FieldKit {
+@Mod(FieldKit.MOD_ID)
+public class NeoForgeFieldKit {
 
-    public NeoForgeCobblemon:FieldKit(IEventBus modEventBus) {
+    public NeoForgeFieldKit(IEventBus modEventBus) {
         final var context = new NeoForgeLoadContext(modEventBus);
-        Balm.initializeMod(Cobblemon:FieldKit.MOD_ID, context, Cobblemon:FieldKit::initialize);
+        Balm.initializeMod(FieldKit.MOD_ID, context, FieldKit::initialize);
     }
 }
