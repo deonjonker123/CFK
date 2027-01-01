@@ -155,11 +155,6 @@ public class BerryCompassItem extends Item {
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
-        return stack.has(FieldKitDataComponents.BERRY_TARGET.value()) || super.isFoil(stack);
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(getStatus(stack).withStyle(ChatFormatting.GRAY));
