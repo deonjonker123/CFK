@@ -33,7 +33,7 @@ ordering="NONE"
 side="BOTH"
 [[dependencies.${mod_id}]]
 modId="cobblemon"
-type="required"
+type="optional"
 versionRange="[1.8.2,)"
 ordering="AFTER"
 side="BOTH"
