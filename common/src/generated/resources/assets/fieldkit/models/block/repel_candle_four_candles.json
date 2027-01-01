@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_four_candles",
+  "textures": {
+    "all": "fieldkit:block/repel_candle",
+    "particle": "fieldkit:block/repel_candle"
+  }
+}

@@ -4,6 +4,7 @@
   "package": "com.misterd.fieldkit.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "RecipeManagerMixin"
   ],
   "client": [
   ],

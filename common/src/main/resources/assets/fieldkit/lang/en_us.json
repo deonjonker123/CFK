@@ -1,4 +1,19 @@
 {
+  "creativetab.fieldkit": "Cobblemon: Field Kit",
+
+  "block.fieldkit.repel_candle": "Repel Candle",
+  "item.fieldkit.berry_compass": "Berry Compass",
+
+  "tooltip.fieldkit.repel_candle": "Stops Pokémon from spawning within %s blocks while lit",
+  "tooltip.fieldkit.berry_compass.unnamed": "Rename it to a berry in an anvil",
+  "tooltip.fieldkit.berry_compass.unknown": "That isn't a berry",
+  "tooltip.fieldkit.berry_compass.found": "Pointing to: %s",
+  "tooltip.fieldkit.berry_compass.not_found": "No %s nearby",
+  "tooltip.fieldkit.berry_compass.disabled": "Turned off in the config",
+
+  "gui.fieldkit.pokedex.generation": "Gen %s",
+  "gui.fieldkit.pokedex.region": "%s · Gen %s",
+
   "config.fieldkit.title": "Cobblemon: Field Kit",
   "config.fieldkit": "General",
   "config.fieldkit.pokedexGenerations": "Pokédex Generations",

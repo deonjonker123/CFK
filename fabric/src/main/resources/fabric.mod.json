@@ -24,10 +24,14 @@
     ],
     "client": [
       "com.misterd.fieldkit.fabric.client.FabricFieldKitClient"
+    ],
+    "fabric-datagen": [
+      "com.misterd.fieldkit.fabric.DataGenerators"
     ]
   },
   "mixins": [
-    "fieldkit.mixins.json"
+    "fieldkit.mixins.json",
+    "fieldkit.cobblemon.mixins.json"
   ],
   "depends": {
     "java": ">=${java_version}",
