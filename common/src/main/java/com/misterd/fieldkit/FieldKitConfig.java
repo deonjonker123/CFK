@@ -24,4 +24,7 @@ public class FieldKitConfig {
     @Synced
     @Comment("A compass that points to the berry you name it after. Needs a restart")
     public boolean berryCompass = false;
+
+    @Comment("Shows the berry and how far away it is above the hotbar while you hold a berry compass")
+    public boolean compassHud = true;
 }

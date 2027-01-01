@@ -30,6 +30,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.OptionalInt;
+import java.util.function.Supplier;
 
 public class BerryCompassItem extends Item {
 
@@ -40,8 +42,14 @@ public class BerryCompassItem extends Item {
     private static final int RANGE = 256;
     private static final int SEARCH_INTERVAL = 20;
 
+    private static Supplier<Player> viewer = () -> null;
+
     public BerryCompassItem(Properties properties) {
         super(properties);
+    }
+
+    public static void setViewer(Supplier<Player> viewer) {
+        BerryCompassItem.viewer = viewer;
     }
 
     @Override
@@ -67,7 +75,7 @@ public class BerryCompassItem extends Item {
     }
 
     @Nullable
-    private static Block getBerry(ItemStack stack) {
+    public static Block getBerry(ItemStack stack) {
         Component name = stack.get(DataComponents.CUSTOM_NAME);
         if (name == null) return null;
 
@@ -79,6 +87,16 @@ public class BerryCompassItem extends Item {
             if (BuiltInRegistries.BLOCK.getKey(block).getPath().equals(path)) return block;
         }
         return null;
+    }
+
+    public static Component getBerryName(Block berry) {
+        return Component.translatable(BuiltInRegistries.BLOCK.getKey(berry).toLanguageKey("item"));
+    }
+
+    public static OptionalInt getDistance(ItemStack stack, @Nullable Player player) {
+        GlobalPos target = stack.get(FieldKitDataComponents.BERRY_TARGET.value());
+        if (player == null || target == null || !target.dimension().equals(player.level().dimension())) return OptionalInt.empty();
+        return OptionalInt.of((int) Math.round(Math.sqrt(target.pos().distSqr(player.blockPosition()))));
     }
 
     @Nullable
@@ -141,8 +159,13 @@ public class BerryCompassItem extends Item {
         Block berry = getBerry(stack);
         if (berry == null) return Component.translatable("tooltip.fieldkit.berry_compass.unknown");
 
-        Component berryName = Component.translatable(BuiltInRegistries.BLOCK.getKey(berry).toLanguageKey("item"));
-        boolean found = stack.has(FieldKitDataComponents.BERRY_TARGET.value());
-        return Component.translatable(found ? "tooltip.fieldkit.berry_compass.found" : "tooltip.fieldkit.berry_compass.not_found", berryName);
+        Component berryName = getBerryName(berry);
+        if (!stack.has(FieldKitDataComponents.BERRY_TARGET.value())) {
+            return Component.translatable("tooltip.fieldkit.berry_compass.not_found", berryName);
+        }
+
+        OptionalInt distance = getDistance(stack, viewer.get());
+        if (distance.isEmpty()) return Component.translatable("tooltip.fieldkit.berry_compass.found", berryName);
+        return Component.translatable("tooltip.fieldkit.berry_compass.found_distance", berryName, distance.getAsInt());
     }
 }
