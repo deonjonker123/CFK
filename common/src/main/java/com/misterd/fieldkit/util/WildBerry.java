@@ -19,7 +19,11 @@ public record WildBerry(ResourceLocation id, List<ResourceLocation> biomes) {
             WildBerry::new);
 
     public String getName() {
-        return Component.translatable(id.toLanguageKey("item")).getString();
+        return getName(id);
+    }
+
+    public static String getName(ResourceLocation berry) {
+        return Component.translatable(berry.toLanguageKey("item")).getString();
     }
 
     public String getBiomeNames() {

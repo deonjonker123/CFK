@@ -19,6 +19,11 @@
   "gui.fieldkit.berry_compass.sort_biome": "Sort By: Biome",
   "gui.fieldkit.berry_compass.biomes": "Biomes: %s",
   "gui.fieldkit.berry_compass.any_biome": "Any",
+  "gui.fieldkit.berry_compass.wild": "Wild Berries",
+  "gui.fieldkit.berry_compass.breeding": "Breeding Guide",
+  "gui.fieldkit.berry_compass.result": "Result",
+  "gui.fieldkit.berry_compass.first": "Berry 1",
+  "gui.fieldkit.berry_compass.second": "Berry 2",
   "gui.fieldkit.pokedex.generation": "Gen %s",
   "gui.fieldkit.pokedex.region": "%s · Gen %s",
 
