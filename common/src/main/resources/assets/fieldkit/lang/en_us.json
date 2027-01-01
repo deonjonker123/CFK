@@ -5,14 +5,20 @@
   "item.fieldkit.berry_compass": "Berry Compass",
 
   "tooltip.fieldkit.repel_candle": "Stops Pokémon from spawning within %s blocks while lit",
-  "tooltip.fieldkit.berry_compass.unnamed": "Rename it to a berry in an anvil",
-  "tooltip.fieldkit.berry_compass.unknown": "That isn't a berry",
+  "tooltip.fieldkit.berry_compass.choose": "Right-click to choose a berry",
   "tooltip.fieldkit.berry_compass.found": "Pointing to: %s",
   "tooltip.fieldkit.berry_compass.found_distance": "Pointing to: %s (%sm)",
   "tooltip.fieldkit.berry_compass.not_found": "No %s nearby",
   "tooltip.fieldkit.berry_compass.disabled": "Turned off in the config",
 
   "gui.fieldkit.berry_compass": "%s · %s",
+  "gui.fieldkit.berry_compass.title": "Select Berry",
+  "gui.fieldkit.berry_compass.track": "Track Berry",
+  "gui.fieldkit.berry_compass.search": "Search",
+  "gui.fieldkit.berry_compass.sort_name": "Sort By: Name",
+  "gui.fieldkit.berry_compass.sort_biome": "Sort By: Biome",
+  "gui.fieldkit.berry_compass.biomes": "Biomes: %s",
+  "gui.fieldkit.berry_compass.any_biome": "Any",
   "gui.fieldkit.pokedex.generation": "Gen %s",
   "gui.fieldkit.pokedex.region": "%s · Gen %s",
 
@@ -27,7 +33,7 @@
   "config.fieldkit.repelRadius": "Repel Radius",
   "config.fieldkit.repelRadius.tooltip": "How far a repel candle reaches in each direction, in blocks. Height doesn't matter",
   "config.fieldkit.berryCompass": "Berry Compass",
-  "config.fieldkit.berryCompass.tooltip": "A compass that points to the berry you name it after. Needs a restart",
+  "config.fieldkit.berryCompass.tooltip": "A compass that points to the nearest wild berry of your choice. Needs a restart",
   "config.fieldkit.compassHud": "Compass HUD",
   "config.fieldkit.compassHud.tooltip": "Shows the berry and how far away it is above the hotbar while you hold a berry compass"
 }

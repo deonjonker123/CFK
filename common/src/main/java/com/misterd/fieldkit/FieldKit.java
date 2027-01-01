@@ -5,6 +5,7 @@ import com.misterd.fieldkit.compat.cobblemon.RepelCandles;
 import com.misterd.fieldkit.item.FieldKitCreativeTabs;
 import com.misterd.fieldkit.item.FieldKitDataComponents;
 import com.misterd.fieldkit.item.FieldKitItems;
+import com.misterd.fieldkit.network.FieldKitNetwork;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.core.BalmRegistrars;
 import net.blay09.mods.balm.core.component.BalmDataComponentTypeRegistrar;
@@ -32,6 +33,7 @@ public class FieldKit {
 
     public static void initialize(BalmRegistrars registrars) {
         Balm.getConfig().registerConfig(FieldKitConfig.class);
+        FieldKitNetwork.register();
 
         registrars.blocks(registrar -> {
             blocks = registrar;

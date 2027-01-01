@@ -1,20 +1,22 @@
 package com.misterd.fieldkit.item.custom;
 
 import com.misterd.fieldkit.FieldKit;
+import com.misterd.fieldkit.compat.cobblemon.WildBerries;
 import com.misterd.fieldkit.item.FieldKitDataComponents;
+import com.misterd.fieldkit.network.OpenBerryCompassPacket;
+import net.blay09.mods.balm.api.Balm;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -29,15 +31,11 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.OptionalInt;
 import java.util.function.Supplier;
 
 public class BerryCompassItem extends Item {
 
-    private static final TagKey<Block> BERRIES = TagKey.create(Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(FieldKit.COBBLEMON, "berries"));
-    private static final String BERRY_SUFFIX = "_berry";
     private static final int FRUIT_AGE = 5;
     private static final int RANGE = 256;
     private static final int SEARCH_INTERVAL = 20;
@@ -53,11 +51,35 @@ public class BerryCompassItem extends Item {
     }
 
     @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!FieldKit.config().berryCompass || !Balm.isModLoaded(FieldKit.COBBLEMON)) return InteractionResultHolder.pass(stack);
+
+        if (player instanceof ServerPlayer) {
+            Balm.networking().sendTo(player, new OpenBerryCompassPacket(hand == InteractionHand.MAIN_HAND, WildBerries.getAll()));
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    public static void selectBerry(ItemStack stack, ServerPlayer player, ResourceLocation id) {
+        stack.set(FieldKitDataComponents.BERRY.value(), id);
+        updateTarget(stack, player.serverLevel(), player.blockPosition());
+
+        Block berry = getBerry(stack);
+        if (berry != null && !stack.has(FieldKitDataComponents.BERRY_TARGET.value())) {
+            player.displayClientMessage(Component.translatable("tooltip.fieldkit.berry_compass.not_found", getBerryName(berry)), true);
+        }
+    }
+
+    @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof Player)) return;
         if ((entity.tickCount + slot) % SEARCH_INTERVAL != 0) return;
+        updateTarget(stack, serverLevel, entity.blockPosition());
+    }
 
-        GlobalPos target = findTarget(serverLevel, entity.blockPosition(), stack);
+    private static void updateTarget(ItemStack stack, ServerLevel level, BlockPos origin) {
+        GlobalPos target = findTarget(level, origin, stack);
         if (target == null) {
             stack.remove(FieldKitDataComponents.BERRY_TARGET.value());
         } else if (!target.equals(stack.get(FieldKitDataComponents.BERRY_TARGET.value()))) {
@@ -76,17 +98,8 @@ public class BerryCompassItem extends Item {
 
     @Nullable
     public static Block getBerry(ItemStack stack) {
-        Component name = stack.get(DataComponents.CUSTOM_NAME);
-        if (name == null) return null;
-
-        String berry = name.getString().trim().toLowerCase(Locale.ROOT).replace(' ', '_');
-        String path = berry.endsWith(BERRY_SUFFIX) ? berry : berry + BERRY_SUFFIX;
-
-        for (Holder<Block> holder : BuiltInRegistries.BLOCK.getTagOrEmpty(BERRIES)) {
-            Block block = holder.value();
-            if (BuiltInRegistries.BLOCK.getKey(block).getPath().equals(path)) return block;
-        }
-        return null;
+        ResourceLocation id = stack.get(FieldKitDataComponents.BERRY.value());
+        return id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
     }
 
     public static Component getBerryName(Block berry) {
@@ -154,10 +167,9 @@ public class BerryCompassItem extends Item {
 
     private static MutableComponent getStatus(ItemStack stack) {
         if (!FieldKit.config().berryCompass) return Component.translatable("tooltip.fieldkit.berry_compass.disabled");
-        if (!stack.has(DataComponents.CUSTOM_NAME)) return Component.translatable("tooltip.fieldkit.berry_compass.unnamed");
 
         Block berry = getBerry(stack);
-        if (berry == null) return Component.translatable("tooltip.fieldkit.berry_compass.unknown");
+        if (berry == null) return Component.translatable("tooltip.fieldkit.berry_compass.choose");
 
         Component berryName = getBerryName(berry);
         if (!stack.has(FieldKitDataComponents.BERRY_TARGET.value())) {

@@ -22,7 +22,7 @@ public class FieldKitConfig {
     public int repelRadius = 64;
 
     @Synced
-    @Comment("A compass that points to the berry you name it after. Needs a restart")
+    @Comment("A compass that points to the nearest wild berry of your choice. Needs a restart")
     public boolean berryCompass = false;
 
     @Comment("Shows the berry and how far away it is above the hotbar while you hold a berry compass")
